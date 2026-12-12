@@ -1,64 +1,56 @@
-index.html
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#075b43">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जनता साथी - Jan Saathi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jan-Saathi भारत सहायता पोर्टल</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
-header{background:#075b43;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0}
-.hero{text-align:center;padding:30px 15px;background:#e4f5ec}
-.hero h2{color:#075b43}
-.search{width:90%;max-width:450px;padding:14px;border:1px solid #ccc;border-radius:10px}
-main{max-width:950px;margin:25px auto;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:white;padding:22px 10px;text-align:center;border-radius:12px;box-shadow:0 2px 9px #ddd;text-decoration:none;color:#075b43}
-.card span{font-size:32px;display:block;margin-bottom:10px}
-.card h3{margin:5px;font-size:17px}
-h2{text-align:center}
-footer{text-align:center;background:#075b43;color:white;padding:20px;margin-top:30px}
+body{margin:0;font-family:Arial;background:#f1f6f3;color:#18352b}
+header{background:#087b52;color:white;text-align:center;padding:25px}
+main{max-width:950px;margin:auto;padding:18px}
+select,input{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.card{background:white;padding:22px 10px;text-align:center;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.card a{color:#087b52;text-decoration:none;font-weight:bold}
+.emoji{display:block;font-size:32px;margin-bottom:10px}
+h2{text-align:center;margin-top:28px}
+footer{background:#087b52;color:white;text-align:center;padding:20px}
 </style>
-</
-  <head>
+</head>
 <body>
 <header>
-<h1>🇮🇳 जनता साथी</h1>
-<p>हर नागरिक की मदद, एक ही जगह</p>
+<h1>🇮🇳 JAN-SAATHI</h1>
+<p>भारत का अपना सहायता पोर्टल</p>
+<p>जनता की सेवा, जनता के साथ</p>
 </header>
-<section class="hero">
-<h2>आपका अपना सहायता पोर्टल</h2>
-<p>सरकारी सेवाओं और जरूरी जानकारी तक आसान पहुँच</p>
-<input class="search" id="search" placeholder="अपनी जरूरत खोजें..." oninput="filterCards()">
-</section>
 <main>
+<h2>अपना राज्य चुनें</h2>
+<select>
+<option>राज्य चुनें</option>
+<option>उत्तर प्रदेश</option><option>बिहार</option>
+<option>मध्य प्रदेश</option><option>राजस्थान</option>
+<option>महाराष्ट्र</option><option>दिल्ली</option>
+<option>पंजाब</option><option>हरियाणा</option>
+<option>झारखंड</option><option>छत्तीसगढ़</option>
+<option>गुजरात</option><option>पश्चिम बंगाल</option>
+<option>अन्य राज्य / केंद्र शासित प्रदेश</option>
+</select>
 <h2>हमारी सेवाएँ</h2>
-<div class="grid" id="services">
-<a class="card" href="https://www.myscheme.gov.in/"><span>📋</span><h3>सरकारी योजनाएँ</h3></a>
-<a class="card" href="https://pmkisan.gov.in/"><span>🌾</span><h3>किसान सहायता</h3></a>
-<a class="card" href="https://www.ncs.gov.in/"><span>💼</span><h3>रोजगार</h3></a>
-<a class="card" href="https://diksha.gov.in/"><span>📚</span><h3>शिक्षा</h3></a>
-<a class="card" href="https://esanjeevani.mohfw.gov.in/"><span>🏥</span><h3>स्वास्थ्य</h3></a>
-<a class="card" href="https://www.digilocker.gov.in/"><span>📁</span><h3>डिजिटल दस्तावेज</h3></a>
+<div class="grid">
+<div class="card"><span class="emoji">📋</span><a href="https://www.myscheme.gov.in/">सरकारी योजनाएँ</a></div>
+<div class="card"><span class="emoji">🌾</span><a href="https://pmkisan.gov.in/">किसान सहायता</a></div>
+<div class="card"><span class="emoji">💼</span><a href="https://www.ncs.gov.in/">रोजगार</a></div>
+<div class="card"><span class="emoji">📚</span><a href="https://scholarships.gov.in/">शिक्षा</a></div>
+<div class="card"><span class="emoji">🏥</span><a href="https://esanjeevani.mohfw.gov.in/">स्वास्थ्य</a></div>
+<div class="card"><span class="emoji">📁</span><a href="https://www.digilocker.gov.in/">डिजिटल दस्तावेज</a></div>
+<div class="card"><span class="emoji">📝</span><a href="https://pgportal.gov.in/">सरकारी शिकायत</a></div>
+<div class="card"><span class="emoji">🎓</span><a href="https://www.apprenticeshipindia.gov.in/">कौशल प्रशिक्षण</a></div>
 </div>
 </main>
 <footer>
-<p>जनता साथी 🇮🇳</p>
-<p>जनता की सेवा, हमारा उद्देश्य</p>
-<p>यह एक स्वतंत्र सूचना पोर्टल है, सरकारी वेबसाइट नहीं।</p>
+<h3>JAN-SAATHI 🇮🇳</h3>
+<p>भारत के नागरिकों के लिए सहायता मंच</p>
 </footer>
-<script>
-function filterCards(){
-const q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
-});
-}
-</script>
 </body>
 </html>
