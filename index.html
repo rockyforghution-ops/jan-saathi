@@ -22,27 +22,6 @@ footer{background:#087b52;color:white;text-align:center;padding:20px}
 </head>
 <body>
   <button onclick="openCamera()">📷 फोटो खींचें</button>
-  <button onclick="openCamera()" style="padding:15px;background:green;color:white;border:0;border-radius:8px;font-size:18px;">
-📷 फोटो खींचें
-</button>
-  <script>
-function openCamera() {
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'image/*';
-  input.capture = 'environment';
-  input.onchange = function() {
-    if (input.files[0]) {
-      const img = document.createElement('img');
-      img.src = URL.createObjectURL(input.files[0]);
-      img.style.width = '100%';
-      img.style.marginTop = '10px';
-      document.body.appendChild(img);
-    }
-  };
-  input.click();
-}
-</script>
 <header>
 <h1>🇮🇳 JAN-SAATHI</h1>
 <p>भारत का अपना सहायता पोर्टल</p>
@@ -94,29 +73,6 @@ function openCamera() {
 }
 </script>
 </body>
-  <script>
-function openCamera() {
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'image/*';
-  input.capture = 'environment';
-  input.onchange = function() {
-    if (input.files[0]) {
-      const img = document.createElement('img');
-      img.src = URL.createObjectURL(input.files[0]);
-      img.style.width = '100%';
-      img.style.marginTop = '10px';
-      document.body.appendChild(img);
-    }
-  };
-  input.click();
-}
-</script>
-  <button onclick="openCamera()" style="padding:15px;background:green;color:white;border:0;border-radius:8px;font-size:18px;">
-📷 फोटो खींचें
-</button>
-  
-<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
