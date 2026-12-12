@@ -1,12 +1,14 @@
+
 {
-  "name": "Jan-Saathi",
+  "name": "Jan-Saathi Bharat",
   "short_name": "Jan-Saathi",
+  "description": "भारत के नागरिकों के लिए सरकारी योजनाओं और सेवाओं की जानकारी",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#075b43",
-  "description": "A public help platform for India",
+  "background_color": "#f1f6f3",
+  "theme_color": "#087b52",
+  "lang": "hi",
   "icons": [
     {
       "src": "icon-192.png",
