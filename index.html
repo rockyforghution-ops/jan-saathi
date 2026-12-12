@@ -53,4 +53,15 @@ footer{background:#087b52;color:white;text-align:center;padding:20px}
 <p>भारत के नागरिकों के लिए सहायता मंच</p>
 </footer>
 </body>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("JAN-SAATHI Ready"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
+
 </html>
