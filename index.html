@@ -75,7 +75,24 @@ function openCamera() {
 <footer>
 <h3>JAN-SAATHI 🇮🇳</h3>
 <p>भारत के नागरिकों के लिए सहायता मंच</p>
-</footer>
+</footer
+  <script>
+function openCamera() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.capture = 'environment';
+  input.onchange = function() {
+    if (input.files.length > 0) {
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(input.files[0]);
+      img.style.width = '100%';
+      document.body.appendChild(img);
+    }
+  };
+  input.click();
+}
+</script>
 </body>
   <script>
 function openCamera() {
