@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सरकारी योजनाएँ - JAN-SAATHI</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f8f3;
+  margin: 0;
+  padding: 15px;
+}
+header {
+  background: #087b52;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+  border-radius: 12px;
+}
+h2 { text-align: center; color: #087b52; }
+input {
+  width: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  margin: 15px 0;
+  border-radius: 10px;
+  border: 1px solid #aaa;
+  font-size: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 12px;
+}
+.card {
+  background: white;
+  padding: 18px 8px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #ddd;
+}
+.card a {
+  color: #087b52;
+  text-decoration: none;
+  font-weight: bold;
+}
+.emoji {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.back {
+  display: block;
+  background: #087b52;
+  color: white;
+  padding: 13px;
+  text-align: center;
+  border-radius: 10px;
+  text-decoration: none;
+  margin-bottom: 15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇮🇳 JAN-SAATHI</h1>
+<p>भारत की सरकारी योजनाएँ</p>
+</header>
+
+<a class="back" href="index.html">← मुख्य पेज पर जाएँ</a>
+
+<h2>सरकारी योजनाएँ खोजें</h2>
+
+<input id="search" type="text"
+placeholder="योजना का नाम खोजें..."
+oninput="searchSchemes()">
+
+<div class="grid" id="schemes">
+
+<div class="card">
+<span class="emoji">🏠</span>
+<a href="https://pmayg.dord.gov.in/" target="_blank">प्रधानमंत्री आवास योजना</a>
+</div>
+
+<div class="card">
+<span class="emoji">🌾</span>
+<a href="https://pmkisan.gov.in/" target="_blank">किसान सम्मान निधि</a>
+</div>
+
+<div class="card">
+<span class="emoji">🏥</span>
+<a href="https://pmjay.gov.in/" target="_blank">आयुष्मान भारत योजना</a>
+</div>
+
+<div class="card">
+<span class="emoji">🍚</span>
+<a href="https://nfsa.gov.in/" target="_blank">राशन कार्ड योजना</a>
+</div>
+
+<div class="card">
+<span class="emoji">👴</span>
+<a href="https://nsap.dord.gov.in/" target="_blank">वृद्धावस्था पेंशन</a>
+</div>
+
+<div class="card">
+<span class="emoji">📚</span>
+<a href="https://scholarships.gov.in/" target="_blank">छात्रवृत्ति योजना</a>
+</div>
+
+<div class="card">
+<span class="emoji">👩</span>
+<a href="https://wcd.gov.in/" target="_blank">महिला एवं बाल विकास</a>
+</div>
+
+<div class="card">
+<span class="emoji">💼</span>
+<a href="https://www.ncs.gov.in/" target="_blank">रोजगार योजनाएँ</a>
+</div>
+
+<div class="card">
+<span class="emoji">🏦</span>
+<a href="https://www.jansamarth.in/" target="_blank">जन समर्थ योजना</a>
+</div>
+
+</div>
+
+<script>
+function searchSchemes() {
+  let value = document.getElementById("search").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(value)
+      ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
