@@ -96,6 +96,42 @@ function openCamera() {
     दस्तावेज़ सेवाएँ खोलें
   </a>
 </div>
+  <div class="voice-assistant" style="text-align:center; padding:20px;">
+  <h2>🎤 JAN-SAATHI Voice Assistant</h2>
+  <p>बोलकर सरकारी सेवाओं की जानकारी प्राप्त करें।</p>
+
+  <button onclick="startVoice()" style="padding:12px 20px;">
+    🎤 बोलना शुरू करें
+  </button>
+
+  <p id="voiceText">आपकी आवाज यहाँ दिखाई देगी।</p>
+</div>
+
+<script>
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("आपका ब्राउज़र Voice Assistant सपोर्ट नहीं करता।");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    document.getElementById("voiceText").innerText =
+      event.results[0][0].transcript;
+  };
+
+  recognition.onerror = function() {
+    alert("कृपया माइक्रोफोन की अनुमति दें।");
+  };
+}
+</script>
 </body>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
