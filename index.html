@@ -58,17 +58,25 @@ footer{background:#087b52;color:white;text-align:center;padding:20px}
   <script>
 function openCamera() {
   const input = document.createElement('input');
+
   input.type = 'file';
   input.accept = 'image/*';
   input.capture = 'environment';
+
+  input.style.display = 'none';
+  document.body.appendChild(input);
+
   input.onchange = function() {
-    if (input.files.length > 0) {
+    if (input.files && input.files[0]) {
       const img = document.createElement('img');
       img.src = URL.createObjectURL(input.files[0]);
       img.style.width = '100%';
+      img.style.marginTop = '15px';
       document.body.appendChild(img);
     }
+    input.remove();
   };
+
   input.click();
 }
 </script>
