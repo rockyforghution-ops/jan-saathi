@@ -132,6 +132,56 @@ function startVoice() {
   };
 }
 </script>
+  
+<!-- JAN-SAATHI AI CHAT -->
+<div id="jan-chat" style="max-width:600px;margin:20px auto;padding:15px;border-radius:15px;background:#eef5ff;font-family:Arial">
+  <h2 style="text-align:center;color:#0756a5">🤖 JAN-SAATHI AI</h2>
+  <p style="text-align:center">नमस्ते! मैं आपकी सहायता के लिए हूँ।</p>
+
+  <div id="chatMessages" style="height:280px;overflow-y:auto;background:white;padding:12px;border-radius:10px;margin-bottom:12px">
+    <p><b>JAN-SAATHI:</b> नमस्ते! अपना सवाल पूछिए।</p>
+  </div>
+
+  <input id="chatInput" type="text" placeholder="अपना सवाल लिखें..."
+  style="width:100%;padding:13px;border:1px solid #aaa;border-radius:8px;box-sizing:border-box">
+
+  <button onclick="sendJanMessage()"
+  style="width:100%;padding:13px;margin-top:10px;background:#0756a5;color:white;border:0;border-radius:8px;font-size:17px">
+  भेजें
+  </button>
+</div>
+
+<script>
+async function sendJanMessage() {
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("chatMessages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  messages.innerHTML += `<p><b>आप:</b> ${question.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</p>`;
+  input.value = "";
+
+  const reply = document.createElement("p");
+  reply.innerHTML = "<b>JAN-SAATHI:</b> जवाब तैयार हो रहा है...";
+  messages.appendChild(reply);
+
+  try {
+    const response = await fetch("https://jan-saathi-ai.rockyforghution.workers.dev/api/chat", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({message:question})
+    });
+
+    const data = await response.json();
+    reply.textContent = "JAN-SAATHI: " + (data.reply || data.error || "जवाब नहीं मिल पाया।");
+  } catch(error) {
+    reply.textContent = "JAN-SAATHI: सर्वर से संपर्क नहीं हो पाया।";
+  }
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
 </body>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
